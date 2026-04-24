@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  agents:
+    build: .
+    container_name: agents
+    ports:
+      - "7681:7681"
+    volumes:
+      - ./workspace:/workspace
+      - ./configs/.opencode:/root/.opencode
+      - ./configs/.claude:/root/.claude
+      - ./configs/forge:/root/forge
+      - ./configs/.gemini:/root/.gemini
+      - ./configs/.codex:/root/.codex
+      - ./configs/.kilo:/root/.kilo
+      - ./configs/.pi:/root/.pi
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    command: bash
